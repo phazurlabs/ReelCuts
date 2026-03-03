@@ -13,6 +13,7 @@ interface PanelSizes {
   propertiesPanel: number;
   mainContent: number;
   timeline: number;
+  rightPanel: number;
 }
 
 export const PRESET_CONFIGS: Record<PanelPreset, PanelSizes> = {
@@ -22,6 +23,7 @@ export const PRESET_CONFIGS: Record<PanelPreset, PanelSizes> = {
     propertiesPanel: 25,
     mainContent: 70,
     timeline: 30,
+    rightPanel: 20,
   },
   media: {
     toolsPanel: 30,
@@ -29,6 +31,7 @@ export const PRESET_CONFIGS: Record<PanelPreset, PanelSizes> = {
     propertiesPanel: 25,
     mainContent: 100,
     timeline: 25,
+    rightPanel: 20,
   },
   inspector: {
     toolsPanel: 30,
@@ -36,6 +39,7 @@ export const PRESET_CONFIGS: Record<PanelPreset, PanelSizes> = {
     propertiesPanel: 30,
     mainContent: 75,
     timeline: 25,
+    rightPanel: 20,
   },
   "vertical-preview": {
     toolsPanel: 30,
@@ -43,6 +47,7 @@ export const PRESET_CONFIGS: Record<PanelPreset, PanelSizes> = {
     propertiesPanel: 30,
     mainContent: 75,
     timeline: 25,
+    rightPanel: 20,
   },
 };
 
@@ -52,13 +57,17 @@ interface PanelState extends PanelSizes {
   resetCounter: number;
 
   mediaViewMode: "grid" | "list";
+  rightPanelVisible: boolean;
 
   setToolsPanel: (size: number) => void;
   setPreviewPanel: (size: number) => void;
   setPropertiesPanel: (size: number) => void;
   setMainContent: (size: number) => void;
   setTimeline: (size: number) => void;
+  setRightPanel: (size: number) => void;
   setMediaViewMode: (mode: "grid" | "list") => void;
+  setRightPanelVisible: (visible: boolean) => void;
+  toggleRightPanel: () => void;
 
   setActivePreset: (preset: PanelPreset) => void;
   resetPreset: (preset: PanelPreset) => void;
@@ -79,6 +88,7 @@ export const usePanelStore = create<PanelState>()(
       resetCounter: 0,
 
       mediaViewMode: "grid" as const,
+      rightPanelVisible: false,
 
       setToolsPanel: (size) => {
         const { activePreset, presetCustomSizes } = get();
@@ -145,7 +155,23 @@ export const usePanelStore = create<PanelState>()(
           },
         });
       },
+      setRightPanel: (size) => {
+        const { activePreset, presetCustomSizes } = get();
+        set({
+          rightPanel: size,
+          presetCustomSizes: {
+            ...presetCustomSizes,
+            [activePreset]: {
+              ...presetCustomSizes[activePreset],
+              rightPanel: size,
+            },
+          },
+        });
+      },
       setMediaViewMode: (mode) => set({ mediaViewMode: mode }),
+      setRightPanelVisible: (visible) => set({ rightPanelVisible: visible }),
+      toggleRightPanel: () =>
+        set((state) => ({ rightPanelVisible: !state.rightPanelVisible })),
 
       setActivePreset: (preset) => {
         const {
@@ -156,6 +182,7 @@ export const usePanelStore = create<PanelState>()(
           propertiesPanel,
           mainContent,
           timeline,
+          rightPanel,
         } = get();
 
         const updatedPresetCustomSizes = {
@@ -166,6 +193,7 @@ export const usePanelStore = create<PanelState>()(
             propertiesPanel,
             mainContent,
             timeline,
+            rightPanel,
           },
         };
 
@@ -208,6 +236,7 @@ export const usePanelStore = create<PanelState>()(
           propertiesPanel,
           mainContent,
           timeline,
+          rightPanel,
         } = get();
         return {
           toolsPanel,
@@ -215,6 +244,7 @@ export const usePanelStore = create<PanelState>()(
           propertiesPanel,
           mainContent,
           timeline,
+          rightPanel,
         };
       },
     }),

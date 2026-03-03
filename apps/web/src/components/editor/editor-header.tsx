@@ -21,6 +21,7 @@ import { FaDiscord } from "react-icons/fa6";
 import { PanelPresetSelector } from "./panel-preset-selector";
 import { ExportButton } from "./export-button";
 import { ThemeToggle } from "../theme-toggle";
+import { HubTrigger } from "./intelligence-hub/hub-trigger";
 
 export function EditorHeader() {
   const { activeProject, renameProject, deleteProject } = useProjectStore();
@@ -113,6 +114,7 @@ export function EditorHeader() {
 
   const rightContent = (
     <nav className="flex items-center gap-2">
+      <HubTrigger />
       <PanelPresetSelector />
       <KeyboardShortcutsHelp />
       <ExportButton />
